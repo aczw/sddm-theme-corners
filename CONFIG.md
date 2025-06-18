@@ -1,6 +1,6 @@
 # Theme configuration
 
-This file explains what each option does and what parameters are valid. In general, an option may accept a string, number, or boolean. Colors are simply strings but written in hex code. They can also include transparency values as seen in this [Qt documentation about colors](https://doc.qt.io/qt-5/qml-color.html). Don't forget the leading "#"!
+This file explains what each option does and what parameters are valid. In general, an option may accept a string, number, or boolean. Colors are simply strings but written in hex code. They can also include transparency values as seen in this [Qt documentation about colors](https://doc.qt.io/qt-5/qml-color.html). Don't forget the leading "#"! Qt documention on [date formats]() and 
 
 ## General
 
@@ -56,6 +56,6 @@ This refers to the popup window that appears when you click on the power/session
 - `Date/TimeSize`: number. Font size for the date/time.
 - `Date/TimeIsBold`: boolean. Whether date/time text should be bolded.
 - `Date/TimeOpacity`: number. Date/time text opacity.
-- `Date/TimeFormat`: string. Change the format of how the date and time is displayed. Note that they use different formats.
+- `Date/TimeFormat`: string. Change the format of how the [date](https://doc.qt.io/qt-6/qdate.html#toString) and [time](https://doc.qt.io/qt-6/qtime.html#toString) is displayed. Note that they use different formats.
 
 Happy configuring!
