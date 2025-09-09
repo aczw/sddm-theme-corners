@@ -1,4 +1,4 @@
-import QtGraphicalEffects 1.15
+import QtQuick.Effects
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 
@@ -127,7 +127,7 @@ Item {
 
                         PropertyChanges {
                             target: iconOverlay
-                            color: Qt.darker(config.PopupActiveColor, 1.2)
+                            colorizationColor: Qt.darker(config.PopupActiveColor, 1.2)
                         }
 
                         PropertyChanges {
@@ -161,12 +161,14 @@ Item {
                         sourceSize: Qt.size(powerEntry.width * 0.5, powerEntry.height * 0.5)
                     }
 
-                    ColorOverlay {
+                    MultiEffect {
                         id: iconOverlay
 
                         anchors.fill: powerIcon
                         source: powerIcon
-                        color: config.PopupColor
+                        colorizationColor: config.PopupColor
+                        colorization: 1.0
+                        brightness: 1.0
                     }
 
                     Text {
@@ -196,7 +198,7 @@ Item {
 
                 transitions: Transition {
                     PropertyAnimation {
-                        properties: "color, opacity"
+                        properties: "color, opacity, colorizationColor"
                         duration: 150
                     }
                 }

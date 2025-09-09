@@ -1,4 +1,4 @@
-import QtGraphicalEffects 1.12
+import QtQuick.Effects
 import QtQml.Models 2.15
 import QtQuick 2.15
 import QtQuick.Controls 2.15
@@ -217,28 +217,37 @@ Column {
 
         Image {
             id: userPicture
-
             enabled: config.UserPictureEnabled === "true"
-            visible: config.UserPictureEnabled === "true"
 
             source: ""
             height: inputWidth / 1.5
             width: inputWidth / 1.5
             anchors.horizontalCenter: parent.horizontalCenter
             fillMode: Image.PreserveAspectCrop
-            layer.enabled: true
+            visible: false // required for clipping the image... although it looks weird
+        }
+
+        Item {
+            id: mask
+            width: userPicture.width
+            height: userPicture.height
+            layer.enabled: true // required as maskSource for MultiEffect
+            visible: false
 
             Rectangle {
-                id: mask
-
                 anchors.fill: parent
-                radius: inputWidth / 3
-                visible: false
+                width: parent.width
+                height: parent.height
+                radius: width
+                color: "black" // need alpha channel = 1 for the clipped image to be opaque
             }
+        }
 
-            layer.effect: OpacityMask {
-                maskSource: mask
-            }
+        MultiEffect {
+            source: userPicture
+            anchors.fill: userPicture
+            maskEnabled: true
+            maskSource: mask
         }
 
         Popup {
